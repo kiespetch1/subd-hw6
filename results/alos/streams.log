@@ -1,0 +1,895 @@
+streams-2  | 2026-12-20T15:39:38.288929003Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-2  | 2026-12-20T15:39:38.421667915Z Topologies:
+streams-2  | 2026-12-20T15:39:38.421698495Z    Sub-topology: 0
+streams-2  | 2026-12-20T15:39:38.421702465Z     Source: transfers (topics: [transfers])
+streams-2  | 2026-12-20T15:39:38.421705655Z       --> deduplicate
+streams-2  | 2026-12-20T15:39:38.421709135Z     Processor: deduplicate (stores: [seen])
+streams-2  | 2026-12-20T15:39:38.421712235Z       --> write-duplicates, write-ledger
+streams-2  | 2026-12-20T15:39:38.421715385Z       <-- transfers
+streams-2  | 2026-12-20T15:39:38.421718415Z     Sink: write-duplicates (topic: alos.duplicates)
+streams-2  | 2026-12-20T15:39:38.421721515Z       <-- deduplicate
+streams-2  | 2026-12-20T15:39:38.421724605Z     Sink: write-ledger (topic: alos.ledger)
+streams-2  | 2026-12-20T15:39:38.421727665Z       <-- deduplicate
+streams-2  | 2026-12-20T15:39:38.421730545Z 
+streams-2  | 2026-12-20T15:39:38.421733435Z   Sub-topology: 1
+streams-2  | 2026-12-20T15:39:38.421736445Z     Source: postings (topics: [alos.ledger])
+streams-2  | 2026-12-20T15:39:38.421739275Z       --> sum
+streams-2  | 2026-12-20T15:39:38.421742395Z     Processor: sum (stores: [account-balances])
+streams-2  | 2026-12-20T15:39:38.421745325Z       --> write-balances
+streams-2  | 2026-12-20T15:39:38.421748385Z       <-- postings
+streams-2  | 2026-12-20T15:39:38.421751405Z     Sink: write-balances (topic: alos.balances)
+streams-2  | 2026-12-20T15:39:38.421754525Z       <-- sum
+streams-2  | 2026-12-20T15:39:38.421757555Z 
+streams-2  | 2026-12-20T15:39:38.421760455Z 
+streams-2  | 2026-12-20T15:39:38.485843384Z 15:39:38.484 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-2  | 2026-12-20T15:39:38.541202393Z 15:39:38.540 WARN StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [/tmp/kafka-streams]
+streams-2  | 2026-12-20T15:39:38.711714686Z 15:39:38.708 INFO StateDirectory - No process id found on disk, got fresh process id 05723e37-5f21-438e-9be3-ca72eeb0c072
+streams-1  | 2026-12-20T15:39:37.984508947Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | 2026-12-20T15:39:38.123968756Z Topologies:
+streams-1  | 2026-12-20T15:39:38.124000746Z    Sub-topology: 0
+streams-1  | 2026-12-20T15:39:38.124004756Z     Source: transfers (topics: [transfers])
+streams-1  | 2026-12-20T15:39:38.124007556Z       --> deduplicate
+streams-1  | 2026-12-20T15:39:38.124010686Z     Processor: deduplicate (stores: [seen])
+streams-1  | 2026-12-20T15:39:38.124013386Z       --> write-duplicates, write-ledger
+streams-1  | 2026-12-20T15:39:38.124016426Z       <-- transfers
+streams-1  | 2026-12-20T15:39:38.124019436Z     Sink: write-duplicates (topic: alos.duplicates)
+streams-1  | 2026-12-20T15:39:38.124022616Z       <-- deduplicate
+streams-1  | 2026-12-20T15:39:38.124025756Z     Sink: write-ledger (topic: alos.ledger)
+streams-1  | 2026-12-20T15:39:38.124028856Z       <-- deduplicate
+streams-1  | 2026-12-20T15:39:38.124032106Z 
+streams-1  | 2026-12-20T15:39:38.124035306Z   Sub-topology: 1
+streams-1  | 2026-12-20T15:39:38.124038466Z     Source: postings (topics: [alos.ledger])
+streams-1  | 2026-12-20T15:39:38.124041576Z       --> sum
+streams-1  | 2026-12-20T15:39:38.124044906Z     Processor: sum (stores: [account-balances])
+streams-1  | 2026-12-20T15:39:38.124048216Z       --> write-balances
+streams-2  | 2026-12-20T15:39:38.782706572Z 15:39:38.782 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] Kafka Streams version: 4.3.1
+streams-2  | 2026-12-20T15:39:38.782834892Z 15:39:38.782 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] Kafka Streams commit ID: 26b251a451ce941d
+streams-2  | 2026-12-20T15:39:39.357553288Z 15:39:39.357 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-2  | 2026-12-20T15:39:39.578835715Z 15:39:39.578 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from CREATED to REBALANCING
+streams-2  | 2026-12-20T15:39:39.579258865Z Состояние приложения: CREATED -> REBALANCING
+streams-2  | 2026-12-20T15:39:39.584436591Z 15:39:39.584 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] Started 1 stream threads
+streams-2  | 2026-12-20T15:39:39.596611084Z 15:39:39.596 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] State updater thread started
+streams-2  | 2026-12-20T15:39:40.755080665Z 15:39:40.754 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:39:40.761094661Z 15:39:40.760 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:39:40.761131721Z 	New active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:39:40.761136691Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:39:40.761140011Z 	Existing active tasks: []
+streams-2  | 2026-12-20T15:39:40.761143311Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:39:40.869495787Z 15:39:40.869 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_5] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-5
+streams-2  | 2026-12-20T15:39:40.869743407Z 15:39:40.869 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_5] Initialized
+streams-2  | 2026-12-20T15:39:40.871856180Z 15:39:40.871 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_5 was added to the state updater
+streams-2  | 2026-12-20T15:39:40.877854236Z 15:39:40.877 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_3] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-3
+streams-2  | 2026-12-20T15:39:40.877995856Z 15:39:40.877 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_3] Initialized
+streams-2  | 2026-12-20T15:39:40.945298218Z 15:39:40.944 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-5 initialized as 0.
+streams-2  | 2026-12-20T15:39:41.001174048Z Восстановление seen из transfers-alos-seen-changelog-5: оффсеты 0..0
+streams-2  | 2026-12-20T15:39:41.107439152Z 15:39:41.103 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-5 to store seen with a total number of 0 records
+streams-2  | 2026-12-20T15:39:41.107484072Z Восстановление seen из transfers-alos-seen-changelog-5 завершено: 0 записей
+streams-2  | 2026-12-20T15:39:41.109315134Z 15:39:41.106 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_5 completed restoration
+streams-2  | 2026-12-20T15:39:41.109373634Z 15:39:41.106 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_3 was added to the state updater
+streams-2  | 2026-12-20T15:39:41.123534659Z 15:39:41.119 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-3 initialized as 0.
+streams-2  | 2026-12-20T15:39:41.131948088Z Восстановление seen из transfers-alos-seen-changelog-3: оффсеты 0..0
+streams-2  | 2026-12-20T15:39:41.188795659Z 15:39:41.188 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_5] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-5
+streams-2  | 2026-12-20T15:39:41.189387320Z 15:39:41.188 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_5] Initialized
+streams-2  | 2026-12-20T15:39:41.234753748Z 15:39:41.233 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-3 to store seen with a total number of 0 records
+streams-2  | 2026-12-20T15:39:41.234801208Z Восстановление seen из transfers-alos-seen-changelog-3 завершено: 0 записей
+streams-2  | 2026-12-20T15:39:41.239175353Z 15:39:41.234 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_3 completed restoration
+streams-2  | 2026-12-20T15:39:41.239508423Z 15:39:41.234 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_5 was added to the state updater
+streams-2  | 2026-12-20T15:39:41.246129601Z 15:39:41.245 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-5 initialized as 0.
+streams-2  | 2026-12-20T15:39:41.278048785Z 15:39:41.275 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_3] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-3
+streams-2  | 2026-12-20T15:39:41.278088015Z 15:39:41.275 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_3] Initialized
+streams-2  | 2026-12-20T15:39:41.281456698Z 15:39:41.280 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_1] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-1
+streams-2  | 2026-12-20T15:39:41.281488548Z 15:39:41.280 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_1] Initialized
+streams-2  | 2026-12-20T15:39:41.329983500Z 15:39:41.329 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_1] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-1
+streams-2  | 2026-12-20T15:39:41.330030530Z 15:39:41.329 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_1] Initialized
+streams-2  | 2026-12-20T15:39:41.342508814Z 15:39:41.341 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_5] Restored and ready to run
+streams-2  | 2026-12-20T15:39:41.351676394Z 15:39:41.349 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_3] Restored and ready to run
+streams-2  | 2026-12-20T15:39:41.642875316Z Восстановление account-balances из transfers-alos-account-balances-changelog-5: оффсеты 0..0
+streams-2  | 2026-12-20T15:39:41.743965674Z 15:39:41.743 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-5 to store account-balances with a total number of 0 records
+streams-2  | 2026-12-20T15:39:41.744210014Z Восстановление account-balances из transfers-alos-account-balances-changelog-5 завершено: 0 записей
+streams-2  | 2026-12-20T15:39:41.746207526Z 15:39:41.745 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_5 completed restoration
+streams-2  | 2026-12-20T15:39:41.746232006Z 15:39:41.745 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_3 was added to the state updater
+streams-2  | 2026-12-20T15:39:41.746235626Z 15:39:41.745 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_1 was added to the state updater
+streams-2  | 2026-12-20T15:39:41.746238346Z 15:39:41.746 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_1 was added to the state updater
+streams-2  | 2026-12-20T15:39:41.760885342Z 15:39:41.755 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-3 initialized as 0.
+streams-2  | 2026-12-20T15:39:41.760930442Z 15:39:41.756 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-1 initialized as 0.
+streams-2  | 2026-12-20T15:39:41.760935692Z 15:39:41.756 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-1 initialized as 0.
+streams-2  | 2026-12-20T15:39:41.767330689Z 15:39:41.766 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_5] Restored and ready to run
+streams-2  | 2026-12-20T15:39:41.767401519Z Восстановление account-balances из transfers-alos-account-balances-changelog-3: оффсеты 0..0
+streams-2  | 2026-12-20T15:39:41.767407259Z Восстановление account-balances из transfers-alos-account-balances-changelog-1: оффсеты 0..0
+streams-2  | 2026-12-20T15:39:42.151989891Z Восстановление seen из transfers-alos-seen-changelog-1: оффсеты 0..0
+streams-2  | 2026-12-20T15:39:42.252311808Z 15:39:42.251 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-3 to store account-balances with a total number of 0 records
+streams-1  | 2026-12-20T15:39:38.124051486Z       <-- postings
+streams-1  | 2026-12-20T15:39:38.124054656Z     Sink: write-balances (topic: alos.balances)
+streams-1  | 2026-12-20T15:39:38.124213657Z       <-- sum
+streams-1  | 2026-12-20T15:39:38.124217947Z 
+streams-1  | 2026-12-20T15:39:38.124221067Z 
+streams-1  | 2026-12-20T15:39:38.187419364Z 15:39:38.185 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-1  | 2026-12-20T15:39:38.247714889Z 15:39:38.241 WARN StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [/tmp/kafka-streams]
+streams-1  | 2026-12-20T15:39:38.413657407Z 15:39:38.410 INFO StateDirectory - No process id found on disk, got fresh process id b12a7178-490f-410e-9b1d-b52479c74e49
+streams-1  | 2026-12-20T15:39:38.477704975Z 15:39:38.477 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Kafka Streams version: 4.3.1
+streams-1  | 2026-12-20T15:39:38.477744905Z 15:39:38.477 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Kafka Streams commit ID: 26b251a451ce941d
+streams-1  | 2026-12-20T15:39:38.864834590Z 15:39:38.862 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-1  | 2026-12-20T15:39:38.924317354Z 15:39:38.923 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from CREATED to REBALANCING
+streams-1  | 2026-12-20T15:39:38.925091144Z Состояние приложения: CREATED -> REBALANCING
+streams-1  | 2026-12-20T15:39:38.927680637Z 15:39:38.927 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Started 1 stream threads
+streams-1  | 2026-12-20T15:39:38.940267361Z 15:39:38.939 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] State updater thread started
+streams-1  | 2026-12-20T15:39:40.380162693Z 15:39:40.379 INFO RepartitionTopics - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-1  | 2026-12-20T15:39:40.462623581Z 15:39:40.462 INFO InternalTopicManager - stream-thread [main] Topics [transfers-alos-account-balances-changelog] could not be made ready. Will retry in 100 milliseconds. Remaining time in milliseconds: 149923
+streams-1  | 2026-12-20T15:39:40.574035761Z 15:39:40.573 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] 1 client nodes and 1 consumers participating in this rebalance: 
+streams-1  | 2026-12-20T15:39:40.574062071Z b12a7178-490f-410e-9b1d-b52479c74e49: [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-0cfbcb57-6542-40a4-a7fb-7d53a0b6b31c].
+streams-1  | 2026-12-20T15:39:40.576824964Z 15:39:40.576 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-2  | 2026-12-20T15:39:42.252676119Z Восстановление account-balances из transfers-alos-account-balances-changelog-3 завершено: 0 записей
+streams-2  | 2026-12-20T15:39:42.252847769Z 15:39:42.252 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-1 to store seen with a total number of 0 records
+streams-2  | 2026-12-20T15:39:42.253084749Z Восстановление seen из transfers-alos-seen-changelog-1 завершено: 0 записей
+streams-2  | 2026-12-20T15:39:42.253149979Z 15:39:42.253 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-1 to store account-balances with a total number of 0 records
+streams-2  | 2026-12-20T15:39:42.253800740Z Восстановление account-balances из transfers-alos-account-balances-changelog-1 завершено: 0 записей
+streams-2  | 2026-12-20T15:39:42.254114580Z 15:39:42.253 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_3 completed restoration
+streams-2  | 2026-12-20T15:39:42.254935971Z 15:39:42.254 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_1 completed restoration
+streams-2  | 2026-12-20T15:39:42.254951721Z 15:39:42.254 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_1 completed restoration
+streams-2  | 2026-12-20T15:39:42.282270900Z 15:39:42.280 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_3] Restored and ready to run
+streams-1  | 2026-12-20T15:39:40.576836124Z and stateless tasks: []
+streams-1  | 2026-12-20T15:39:40.576891444Z 15:39:40.576 INFO AssignorConfiguration - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-1  | 2026-12-20T15:39:40.599540338Z 15:39:40.597 INFO HighAvailabilityTaskAssignor - Decided on assignment: {b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([]) taskLagTotals: ([0_0=0, 0_1=0, 0_2=0, 0_3=0, 0_4=0, 0_5=0, 1_0=0, 1_1=0, 1_2=0, 1_3=0, 1_4=0, 1_5=0]) clientTags: ([]) capacity: 1 assigned: 12]} with no followup probing rebalance.
+streams-1  | 2026-12-20T15:39:40.599577418Z 15:39:40.597 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 1 client nodes.
+streams-1  | 2026-12-20T15:39:40.599582718Z 15:39:40.598 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Assignment of tasks to nodes: b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([])]
+streams-1  | 2026-12-20T15:39:40.606436635Z 15:39:40.605 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Client b12a7178-490f-410e-9b1d-b52479c74e49 per-consumer assignment:
+streams-1  | 2026-12-20T15:39:40.606471565Z 	prev owned active {}
+streams-1  | 2026-12-20T15:39:40.606476075Z 	prev owned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-0cfbcb57-6542-40a4-a7fb-7d53a0b6b31c=[]}
+streams-1  | 2026-12-20T15:39:40.606479485Z 	assigned active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-0cfbcb57-6542-40a4-a7fb-7d53a0b6b31c=[1_0, 0_5, 0_4, 1_5, 0_3, 1_4, 0_2, 1_3, 0_1, 1_2, 0_0, 1_1]}
+streams-1  | 2026-12-20T15:39:40.606482815Z 	revoking active {}
+streams-1  | 2026-12-20T15:39:40.606485775Z 	assigned standby {}
+streams-2  | 2026-12-20T15:39:42.286619475Z 15:39:42.286 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_1] Restored and ready to run
+streams-2  | 2026-12-20T15:39:42.289681098Z 15:39:42.289 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_1] Restored and ready to run
+streams-2  | 2026-12-20T15:39:42.291718891Z 15:39:42.291 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-1  | 2026-12-20T15:39:40.606488825Z 
+streams-1  | 2026-12-20T15:39:40.606491765Z 15:39:40.606 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+streams-1  | 2026-12-20T15:39:40.623702364Z 15:39:40.622 INFO RepartitionTopics - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-1  | 2026-12-20T15:39:40.681751376Z 15:39:40.681 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] 2 client nodes and 2 consumers participating in this rebalance: 
+streams-1  | 2026-12-20T15:39:40.681792796Z b12a7178-490f-410e-9b1d-b52479c74e49: [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-0cfbcb57-6542-40a4-a7fb-7d53a0b6b31c]
+streams-1  | 2026-12-20T15:39:40.681796596Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-1  | 2026-12-20T15:39:40.681907356Z 15:39:40.681 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-1  | 2026-12-20T15:39:40.681935726Z and stateless tasks: []
+streams-1  | 2026-12-20T15:39:40.682020296Z 15:39:40.681 INFO AssignorConfiguration - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-1  | 2026-12-20T15:39:40.683474718Z 15:39:40.683 INFO HighAvailabilityTaskAssignor - Decided on assignment: {b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([]) taskLagTotals: ([0_0=0, 0_1=0, 0_2=0, 0_3=0, 0_4=0, 0_5=0, 1_0=0, 1_1=0, 1_2=0, 1_3=0, 1_4=0, 1_5=0]) clientTags: ([]) capacity: 1 assigned: 6], 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([]) taskLagTotals: ([0_0=0, 0_1=0, 0_2=0, 0_3=0, 0_4=0, 0_5=0, 1_0=0, 1_1=0, 1_2=0, 1_3=0, 1_4=0, 1_5=0]) clientTags: ([]) capacity: 1 assigned: 6]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:39:42.291769151Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:40:49.713470910Z 15:40:49.712 INFO RepartitionTopics - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-2  | 2026-12-20T15:40:49.845576572Z 15:40:49.845 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] 1 client nodes and 1 consumers participating in this rebalance: 
+streams-2  | 2026-12-20T15:40:49.845624812Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-2  | 2026-12-20T15:40:49.847279213Z 15:40:49.845 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-2  | 2026-12-20T15:40:49.847382403Z and stateless tasks: []
+streams-2  | 2026-12-20T15:40:49.847392723Z 15:40:49.845 INFO AssignorConfiguration - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-2  | 2026-12-20T15:40:49.865485033Z 15:40:49.864 INFO HighAvailabilityTaskAssignor - Decided on assignment: {05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([0_1=-2, 0_3=-2, 0_5=-2, 1_1=-2, 1_3=-2, 1_5=-2]) taskLagTotals: ([0_0=299, 0_1=-2, 0_2=263, 0_3=-2, 0_4=273, 0_5=-2, 1_0=613, 1_1=-2, 1_2=476, 1_3=-2, 1_4=535, 1_5=-2]) clientTags: ([]) capacity: 1 assigned: 12]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:40:49.865530723Z 15:40:49.864 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 1 client nodes.
+streams-2  | 2026-12-20T15:40:49.866235264Z 15:40:49.865 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assignment of tasks to nodes: 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:40:49.871664569Z 15:40:49.871 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-2  | 2026-12-20T15:40:49.871703990Z 	prev owned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:40:49.871709310Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[]}
+streams-2  | 2026-12-20T15:40:49.871712880Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_5, 1_5, 0_4, 0_3, 1_4, 1_3, 0_2, 0_1, 1_2, 1_1, 0_0]}
+streams-2  | 2026-12-20T15:40:49.871716550Z 	revoking active {}
+streams-2  | 2026-12-20T15:40:49.871719750Z 	assigned standby {}
+streams-2  | 2026-12-20T15:40:49.871723050Z 
+streams-2  | 2026-12-20T15:40:49.871726290Z 15:40:49.871 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+streams-2  | 2026-12-20T15:40:49.878527077Z 15:40:49.877 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:40:49.878751397Z 15:40:49.878 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:40:49.878761557Z 	New active tasks: [1_0, 0_5, 0_4, 1_5, 0_3, 1_4, 0_2, 1_3, 0_1, 1_2, 0_0, 1_1]
+streams-2  | 2026-12-20T15:40:49.878786717Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:40:49.878790197Z 	Existing active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:40:49.878793397Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:40:49.896180406Z 15:40:49.893 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from RUNNING to REBALANCING
+streams-2  | 2026-12-20T15:40:49.896215306Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T15:40:49.930915363Z 15:40:49.930 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_4] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-4
+streams-2  | 2026-12-20T15:40:49.930947053Z 15:40:49.930 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Initialized
+streams-2  | 2026-12-20T15:40:49.931416953Z 15:40:49.931 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_4 was added to the state updater
+streams-2  | 2026-12-20T15:40:49.933298225Z 15:40:49.932 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-4 initialized as 535.
+streams-2  | 2026-12-20T15:40:49.937513770Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 0..535
+streams-2  | 2026-12-20T15:40:49.948161061Z 15:40:49.947 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-4 to store account-balances with a total number of 535 records
+streams-2  | 2026-12-20T15:40:49.948239472Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 535 записей
+streams-2  | 2026-12-20T15:40:49.948669902Z 15:40:49.948 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_4 completed restoration
+streams-2  | 2026-12-20T15:40:49.964417149Z 15:40:49.963 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_0] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-0
+streams-2  | 2026-12-20T15:40:49.964450429Z 15:40:49.964 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Initialized
+streams-2  | 2026-12-20T15:40:49.964597909Z 15:40:49.964 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_0 was added to the state updater
+streams-1  | 2026-12-20T15:39:40.683728048Z 15:39:40.683 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 2 client nodes.
+streams-1  | 2026-12-20T15:39:40.684297909Z 15:39:40.684 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Assignment of tasks to nodes: b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([])]
+streams-1  | 2026-12-20T15:39:40.684328729Z 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([])]
+streams-1  | 2026-12-20T15:39:40.685402470Z 15:39:40.685 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Client b12a7178-490f-410e-9b1d-b52479c74e49 per-consumer assignment:
+streams-1  | 2026-12-20T15:39:40.685416940Z 	prev owned active {}
+streams-1  | 2026-12-20T15:39:40.685420480Z 	prev owned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-0cfbcb57-6542-40a4-a7fb-7d53a0b6b31c=[]}
+streams-1  | 2026-12-20T15:39:40.685423540Z 	assigned active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-0cfbcb57-6542-40a4-a7fb-7d53a0b6b31c=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:40:49.966572631Z 15:40:49.966 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-0 initialized as 613.
+streams-2  | 2026-12-20T15:40:49.967473382Z 15:40:49.967 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_2] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-2
+streams-2  | 2026-12-20T15:40:49.967582262Z 15:40:49.967 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Initialized
+streams-2  | 2026-12-20T15:40:50.001160818Z 15:40:50.000 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_2] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-2
+streams-2  | 2026-12-20T15:40:50.001200778Z 15:40:50.000 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Initialized
+streams-2  | 2026-12-20T15:40:50.004991572Z 15:40:50.004 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_0] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-0
+streams-2  | 2026-12-20T15:40:50.005029172Z 15:40:50.004 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Initialized
+streams-2  | 2026-12-20T15:40:50.008712386Z 15:40:50.008 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_4] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-4
+streams-2  | 2026-12-20T15:40:50.008740756Z 15:40:50.008 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Initialized
+streams-2  | 2026-12-20T15:40:50.011950330Z 15:40:50.011 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Restored and ready to run
+streams-1  | 2026-12-20T15:39:40.685426630Z 	revoking active {}
+streams-1  | 2026-12-20T15:39:40.685429440Z 	assigned standby {}
+streams-1  | 2026-12-20T15:39:40.685432370Z 
+streams-1  | 2026-12-20T15:39:40.686119741Z 15:39:40.685 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-1  | 2026-12-20T15:39:40.686127591Z 	prev owned active {}
+streams-1  | 2026-12-20T15:39:40.686130751Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[]}
+streams-1  | 2026-12-20T15:39:40.686159011Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-1  | 2026-12-20T15:39:40.686191331Z 	revoking active {}
+streams-1  | 2026-12-20T15:39:40.686195401Z 	assigned standby {}
+streams-1  | 2026-12-20T15:39:40.686198171Z 
+streams-1  | 2026-12-20T15:39:40.686210101Z 15:39:40.686 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+streams-1  | 2026-12-20T15:39:40.754635644Z 15:39:40.752 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-1  | 2026-12-20T15:39:40.759451239Z 15:39:40.759 INFO TaskManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] Handle new assignment with:
+streams-1  | 2026-12-20T15:39:40.759496549Z 	New active tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:39:40.759501829Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:40:50.129840276Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 0..613
+streams-2  | 2026-12-20T15:40:50.140393177Z 15:40:50.139 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-0 to store account-balances with a total number of 613 records
+streams-2  | 2026-12-20T15:40:50.141118278Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 613 записей
+streams-2  | 2026-12-20T15:40:50.141567829Z 15:40:50.141 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_0 completed restoration
+streams-2  | 2026-12-20T15:40:50.141724609Z 15:40:50.141 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_2 was added to the state updater
+streams-2  | 2026-12-20T15:40:50.141767999Z 15:40:50.141 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_2 was added to the state updater
+streams-2  | 2026-12-20T15:40:50.141849519Z 15:40:50.141 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_0 was added to the state updater
+streams-1  | 2026-12-20T15:39:40.759505069Z 	Existing active tasks: []
+streams-1  | 2026-12-20T15:39:40.759508309Z 	Existing standby tasks: []
+streams-1  | 2026-12-20T15:39:40.873263621Z 15:39:40.873 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_2] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-2
+streams-1  | 2026-12-20T15:39:40.873388271Z 15:39:40.873 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_2] Initialized
+streams-1  | 2026-12-20T15:39:40.884541883Z 15:39:40.884 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_2 was added to the state updater
+streams-1  | 2026-12-20T15:39:40.893761763Z 15:39:40.893 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-2 initialized as 0.
+streams-1  | 2026-12-20T15:39:40.946497260Z Восстановление seen из transfers-alos-seen-changelog-2: оффсеты 0..0
+streams-1  | 2026-12-20T15:39:41.049082960Z 15:39:41.048 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-2 to store seen with a total number of 0 records
+streams-1  | 2026-12-20T15:39:41.049444430Z Восстановление seen из transfers-alos-seen-changelog-2 завершено: 0 записей
+streams-1  | 2026-12-20T15:39:41.052121683Z 15:39:41.051 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_2 completed restoration
+streams-1  | 2026-12-20T15:39:41.150705468Z 15:39:41.150 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [1_2] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-2
+streams-1  | 2026-12-20T15:39:41.150762088Z 15:39:41.150 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_2] Initialized
+streams-2  | 2026-12-20T15:40:50.141869619Z 15:40:50.141 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_4 was added to the state updater
+streams-2  | 2026-12-20T15:40:50.144684902Z 15:40:50.144 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-4 initialized as 273.
+streams-2  | 2026-12-20T15:40:50.145416203Z 15:40:50.144 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-2 initialized as 476.
+streams-2  | 2026-12-20T15:40:50.145453593Z 15:40:50.145 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-2 initialized as 263.
+streams-2  | 2026-12-20T15:40:50.145563323Z 15:40:50.145 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-0 initialized as 299.
+streams-2  | 2026-12-20T15:40:50.211266873Z 15:40:50.210 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Restored and ready to run
+streams-2  | 2026-12-20T15:40:50.534878080Z Восстановление seen из transfers-alos-seen-changelog-2: оффсеты 0..263
+streams-2  | 2026-12-20T15:40:50.534913100Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 0..476
+streams-1  | 2026-12-20T15:39:41.150945609Z 15:39:41.150 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_2 was added to the state updater
+streams-1  | 2026-12-20T15:39:41.163204692Z 15:39:41.156 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-2 initialized as 0.
+streams-1  | 2026-12-20T15:39:41.250370335Z 15:39:41.249 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [1_4] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:39:41.250406505Z 15:39:41.250 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_4] Initialized
+streams-2  | 2026-12-20T15:40:50.534917420Z Восстановление seen из transfers-alos-seen-changelog-4: оффсеты 0..273
+streams-2  | 2026-12-20T15:40:50.534920820Z Восстановление seen из transfers-alos-seen-changelog-0: оффсеты 0..299
+streams-2  | 2026-12-20T15:40:50.543483749Z 15:40:50.543 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-2 to store account-balances with a total number of 476 records
+streams-2  | 2026-12-20T15:40:50.543694099Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 476 записей
+streams-2  | 2026-12-20T15:40:50.543719049Z 15:40:50.543 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Restoration in progress for 3 partitions. {transfers-alos-seen-changelog-4: position=0, end=273, totalRestored=0} {transfers-alos-seen-changelog-2: position=0, end=263, totalRestored=0} {transfers-alos-seen-changelog-0: position=0, end=299, totalRestored=0}
+streams-2  | 2026-12-20T15:40:50.543907680Z 15:40:50.543 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_2 completed restoration
+streams-2  | 2026-12-20T15:40:50.582240861Z 15:40:50.581 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-4 to store seen with a total number of 273 records
+streams-2  | 2026-12-20T15:40:50.582307561Z Восстановление seen из transfers-alos-seen-changelog-4 завершено: 273 записей
+streams-2  | 2026-12-20T15:40:50.606505087Z 15:40:50.606 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-2 to store seen with a total number of 263 records
+streams-2  | 2026-12-20T15:40:50.606783627Z Восстановление seen из transfers-alos-seen-changelog-2 завершено: 263 записей
+streams-2  | 2026-12-20T15:40:50.626538138Z 15:40:50.625 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Restored and ready to run
+streams-2  | 2026-12-20T15:40:50.655411419Z 15:40:50.654 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-0 to store seen with a total number of 299 records
+streams-2  | 2026-12-20T15:40:50.655929780Z Восстановление seen из transfers-alos-seen-changelog-0 завершено: 299 записей
+streams-2  | 2026-12-20T15:40:50.656152970Z 15:40:50.655 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_4 completed restoration
+streams-2  | 2026-12-20T15:40:50.656569430Z 15:40:50.656 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_2 completed restoration
+streams-2  | 2026-12-20T15:40:50.656608510Z 15:40:50.656 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_0 completed restoration
+streams-2  | 2026-12-20T15:40:50.731085250Z 15:40:50.730 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Restored and ready to run
+streams-2  | 2026-12-20T15:40:50.732850242Z 15:40:50.732 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Restored and ready to run
+streams-2  | 2026-12-20T15:40:50.735244065Z 15:40:50.734 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Restored and ready to run
+streams-2  | 2026-12-20T15:40:50.735328565Z 15:40:50.734 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-2  | 2026-12-20T15:40:50.735338325Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:41:04.743949300Z 15:41:04.739 INFO RepartitionTopics - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-2  | 2026-12-20T15:41:04.758593796Z 15:41:04.755 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] 2 client nodes and 2 consumers participating in this rebalance: 
+streams-2  | 2026-12-20T15:41:04.758639536Z b12a7178-490f-410e-9b1d-b52479c74e49: [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125]
+streams-2  | 2026-12-20T15:41:04.758645556Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-2  | 2026-12-20T15:41:04.758650676Z 15:41:04.755 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-1  | 2026-12-20T15:39:41.317024477Z 15:39:41.316 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [1_0] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-0
+streams-1  | 2026-12-20T15:39:41.317054807Z 15:39:41.316 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_0] Initialized
+streams-1  | 2026-12-20T15:39:41.321727772Z 15:39:41.320 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_4] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:39:41.321775442Z 15:39:41.320 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_4] Initialized
+streams-1  | 2026-12-20T15:39:41.324995695Z 15:39:41.324 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_0] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-0
+streams-1  | 2026-12-20T15:39:41.325061445Z 15:39:41.324 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_0] Initialized
+streams-2  | 2026-12-20T15:41:04.758655726Z and stateless tasks: []
+streams-2  | 2026-12-20T15:41:04.758660556Z 15:41:04.755 INFO AssignorConfiguration - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-2  | 2026-12-20T15:41:04.758689406Z 15:41:04.756 INFO HighAvailabilityTaskAssignor - Decided on assignment: {b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=0, 0_2=0, 0_4=0, 1_0=0, 1_2=0, 1_4=0]) taskLagTotals: ([0_0=475, 0_1=509, 0_2=469, 0_3=443, 0_4=418, 0_5=488, 1_0=1095, 1_1=1169, 1_2=875, 1_3=885, 1_4=987, 1_5=788]) clientTags: ([]) capacity: 1 assigned: 6], 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([0_0=-2, 0_1=-2, 0_2=-2, 0_3=-2, 0_4=-2, 0_5=-2, 1_0=-2, 1_1=-2, 1_2=-2, 1_3=-2, 1_4=-2, 1_5=-2]) taskLagTotals: ([0_0=-2, 0_1=-2, 0_2=-2, 0_3=-2, 0_4=-2, 0_5=-2, 1_0=-2, 1_1=-2, 1_2=-2, 1_3=-2, 1_4=-2, 1_5=-2]) clientTags: ([]) capacity: 1 assigned: 6]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:41:04.758709006Z 15:41:04.756 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 2 client nodes.
+streams-2  | 2026-12-20T15:41:04.758712566Z 15:41:04.756 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assignment of tasks to nodes: b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:41:04.758716136Z 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:41:04.758719336Z 15:41:04.756 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 0_4 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 active assignment until it is safely revoked in followup rebalance
+streams-1  | 2026-12-20T15:39:41.336729738Z 15:39:41.335 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_2] Restored and ready to run
+streams-1  | 2026-12-20T15:39:41.482902634Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 0..0
+streams-1  | 2026-12-20T15:39:41.586700895Z 15:39:41.584 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-2 to store account-balances with a total number of 0 records
+streams-1  | 2026-12-20T15:39:41.587001016Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 0 записей
+streams-1  | 2026-12-20T15:39:41.588283597Z 15:39:41.588 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_2 completed restoration
+streams-1  | 2026-12-20T15:39:41.588685738Z 15:39:41.588 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_4 was added to the state updater
+streams-1  | 2026-12-20T15:39:41.588701658Z 15:39:41.588 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_0 was added to the state updater
+streams-1  | 2026-12-20T15:39:41.588706108Z 15:39:41.588 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_4 was added to the state updater
+streams-1  | 2026-12-20T15:39:41.588716848Z 15:39:41.588 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_0 was added to the state updater
+streams-1  | 2026-12-20T15:39:41.595245155Z 15:39:41.594 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-4 initialized as 0.
+streams-1  | 2026-12-20T15:39:41.595284815Z 15:39:41.595 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-4 initialized as 0.
+streams-1  | 2026-12-20T15:39:41.595297755Z 15:39:41.595 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-0 initialized as 0.
+streams-1  | 2026-12-20T15:39:41.595701165Z 15:39:41.595 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-0 initialized as 0.
+streams-1  | 2026-12-20T15:39:41.610839571Z Восстановление seen из transfers-alos-seen-changelog-4: оффсеты 0..0
+streams-1  | 2026-12-20T15:39:41.610878681Z Восстановление seen из transfers-alos-seen-changelog-0: оффсеты 0..0
+streams-1  | 2026-12-20T15:39:41.610883031Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 0..0
+streams-1  | 2026-12-20T15:39:41.610886571Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 0..0
+streams-1  | 2026-12-20T15:39:41.648644882Z 15:39:41.648 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_2] Restored and ready to run
+streams-1  | 2026-12-20T15:39:41.710989339Z 15:39:41.710 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-4 to store account-balances with a total number of 0 records
+streams-1  | 2026-12-20T15:39:41.711138669Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 0 записей
+streams-1  | 2026-12-20T15:39:41.711322629Z 15:39:41.711 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-4 to store seen with a total number of 0 records
+streams-1  | 2026-12-20T15:39:41.711488919Z Восстановление seen из transfers-alos-seen-changelog-4 завершено: 0 записей
+streams-1  | 2026-12-20T15:39:41.711693829Z 15:39:41.711 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-0 to store seen with a total number of 0 records
+streams-1  | 2026-12-20T15:39:41.711869579Z Восстановление seen из transfers-alos-seen-changelog-0 завершено: 0 записей
+streams-1  | 2026-12-20T15:39:41.712150950Z 15:39:41.711 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-0 to store account-balances with a total number of 0 records
+streams-1  | 2026-12-20T15:39:41.712166660Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 0 записей
+streams-1  | 2026-12-20T15:39:41.712694110Z 15:39:41.712 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_0 completed restoration
+streams-1  | 2026-12-20T15:39:41.713265621Z 15:39:41.713 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_4 completed restoration
+streams-1  | 2026-12-20T15:39:41.713547371Z 15:39:41.713 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_4 completed restoration
+streams-1  | 2026-12-20T15:39:41.713646591Z 15:39:41.713 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_0 completed restoration
+streams-1  | 2026-12-20T15:39:41.760845422Z 15:39:41.757 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_4] Restored and ready to run
+streams-1  | 2026-12-20T15:39:41.763312235Z 15:39:41.762 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_0] Restored and ready to run
+streams-1  | 2026-12-20T15:39:41.768275490Z 15:39:41.768 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_4] Restored and ready to run
+streams-1  | 2026-12-20T15:39:41.772148664Z 15:39:41.771 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_0] Restored and ready to run
+streams-1  | 2026-12-20T15:39:41.774461097Z 15:39:41.774 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from REBALANCING to RUNNING
+streams-1  | 2026-12-20T15:39:41.774501687Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T15:41:00.139561188Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | 2026-12-20T15:41:00.271531509Z Topologies:
+streams-1  | 2026-12-20T15:41:00.271575179Z    Sub-topology: 0
+streams-1  | 2026-12-20T15:41:00.271579899Z     Source: transfers (topics: [transfers])
+streams-1  | 2026-12-20T15:41:00.271583949Z       --> deduplicate
+streams-1  | 2026-12-20T15:41:00.271588419Z     Processor: deduplicate (stores: [seen])
+streams-1  | 2026-12-20T15:41:00.271592329Z       --> write-duplicates, write-ledger
+streams-1  | 2026-12-20T15:41:00.271596289Z       <-- transfers
+streams-1  | 2026-12-20T15:41:00.271600199Z     Sink: write-duplicates (topic: alos.duplicates)
+streams-1  | 2026-12-20T15:41:00.271604129Z       <-- deduplicate
+streams-1  | 2026-12-20T15:41:00.271607979Z     Sink: write-ledger (topic: alos.ledger)
+streams-1  | 2026-12-20T15:41:00.271611849Z       <-- deduplicate
+streams-1  | 2026-12-20T15:41:00.271615679Z 
+streams-1  | 2026-12-20T15:41:00.271619489Z   Sub-topology: 1
+streams-1  | 2026-12-20T15:41:00.271623939Z     Source: postings (topics: [alos.ledger])
+streams-1  | 2026-12-20T15:41:00.271628300Z       --> sum
+streams-1  | 2026-12-20T15:41:00.271632380Z     Processor: sum (stores: [account-balances])
+streams-1  | 2026-12-20T15:41:00.271636300Z       --> write-balances
+streams-1  | 2026-12-20T15:41:00.271640210Z       <-- postings
+streams-1  | 2026-12-20T15:41:00.271644100Z     Sink: write-balances (topic: alos.balances)
+streams-1  | 2026-12-20T15:41:00.271647970Z       <-- sum
+streams-1  | 2026-12-20T15:41:00.271651840Z 
+streams-1  | 2026-12-20T15:41:00.271655610Z 
+streams-1  | 2026-12-20T15:41:00.322727594Z 15:41:00.321 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-1  | 2026-12-20T15:41:00.373922929Z 15:41:00.371 WARN StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [/tmp/kafka-streams]
+streams-1  | 2026-12-20T15:41:00.568922748Z 15:41:00.568 INFO StateDirectory - Reading UUID from process file: b12a7178-490f-410e-9b1d-b52479c74e49
+streams-1  | 2026-12-20T15:41:00.572254142Z 15:41:00.571 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Kafka Streams version: 4.3.1
+streams-1  | 2026-12-20T15:41:00.572288732Z 15:41:00.571 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Kafka Streams commit ID: 26b251a451ce941d
+streams-1  | 2026-12-20T15:41:00.980442149Z 15:41:00.976 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-1  | 2026-12-20T15:41:01.045307118Z 15:41:01.044 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from CREATED to REBALANCING
+streams-1  | 2026-12-20T15:41:01.045739449Z Состояние приложения: CREATED -> REBALANCING
+streams-1  | 2026-12-20T15:41:01.390033567Z 15:41:01.386 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-0
+streams-1  | 2026-12-20T15:41:01.454658327Z 15:41:01.454 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-2
+streams-1  | 2026-12-20T15:41:01.529586837Z 15:41:01.528 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:41:01.592462704Z 15:41:01.591 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-0
+streams-1  | 2026-12-20T15:41:01.624546369Z 15:41:01.618 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store seen did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-seen-changelog-2
+streams-1  | 2026-12-20T15:41:01.646155032Z 15:41:01.645 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store account-balances did not find checkpoint offset, hence would default to the starting offset at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:41:01.654897531Z 15:41:01.654 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Started 1 stream threads
+streams-1  | 2026-12-20T15:41:01.663620981Z 15:41:01.663 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] State updater thread started
+streams-1  | 2026-12-20T15:41:04.781859051Z 15:41:04.781 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Requested to schedule immediate rebalance for new tasks to be safely revoked from current owner.
+streams-1  | 2026-12-20T15:41:04.785505095Z 15:41:04.785 INFO TaskManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] Handle new assignment with:
+streams-1  | 2026-12-20T15:41:04.785550035Z 	New active tasks: []
+streams-1  | 2026-12-20T15:41:04.785554625Z 	New standby tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:41:04.785557765Z 	Existing active tasks: []
+streams-1  | 2026-12-20T15:41:04.785560885Z 	Existing standby tasks: []
+streams-1  | 2026-12-20T15:41:04.888011774Z 15:41:04.883 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-0
+streams-1  | 2026-12-20T15:41:04.888065274Z 15:41:04.883 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] Initialized
+streams-1  | 2026-12-20T15:41:04.888069714Z 15:41:04.886 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_0 was added to the state updater
+streams-1  | 2026-12-20T15:41:04.979617053Z 15:41:04.975 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-2
+streams-1  | 2026-12-20T15:41:04.979657863Z 15:41:04.975 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] Initialized
+streams-1  | 2026-12-20T15:41:04.998275502Z 15:41:04.997 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_2 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.074215994Z 15:41:05.073 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-0
+streams-1  | 2026-12-20T15:41:05.074255204Z 15:41:05.074 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] Initialized
+streams-1  | 2026-12-20T15:41:05.107886160Z 15:41:05.107 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-2
+streams-1  | 2026-12-20T15:41:05.107931980Z 15:41:05.107 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] Initialized
+streams-1  | 2026-12-20T15:41:05.129069733Z 15:41:05.126 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_0 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.129117853Z 15:41:05.127 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_2 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.175385512Z 15:41:05.174 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:41:05.175460422Z 15:41:05.175 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] Initialized
+streams-1  | 2026-12-20T15:41:05.230811532Z 15:41:05.230 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:41:05.230868252Z 15:41:05.230 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] Initialized
+streams-1  | 2026-12-20T15:41:05.234913556Z 15:41:05.233 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from REBALANCING to RUNNING
+streams-1  | 2026-12-20T15:41:05.234947546Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T15:41:05.282773637Z 15:41:05.282 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-1  | 2026-12-20T15:41:05.284143049Z 15:41:05.282 INFO TaskManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] Handle new assignment with:
+streams-1  | 2026-12-20T15:41:05.284164589Z 	New active tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:41:05.284168939Z 	New standby tasks: []
+streams-1  | 2026-12-20T15:41:05.284172169Z 	Existing active tasks: []
+streams-1  | 2026-12-20T15:41:05.284175469Z 	Existing standby tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:41:05.596071243Z 15:41:05.595 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_4 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.596105533Z 15:41:05.595 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_4 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.597364954Z 15:41:05.597 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_2 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:41:05.597721265Z 15:41:05.597 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_0 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:41:05.597815455Z 15:41:05.597 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_4 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:41:05.598108075Z 15:41:05.597 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_0 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:41:05.598615206Z 15:41:05.598 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_2 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:41:05.598637736Z 15:41:05.598 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_4 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:41:05.599182496Z 15:41:05.598 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] Suspended running
+streams-1  | 2026-12-20T15:41:05.600207887Z 15:41:05.599 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] Closed and recycled state
+streams-1  | 2026-12-20T15:41:05.616379975Z 15:41:05.616 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] Suspended running
+streams-1  | 2026-12-20T15:41:05.616593105Z 15:41:05.616 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] Closed and recycled state
+streams-1  | 2026-12-20T15:41:05.618475037Z 15:41:05.618 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] Suspended running
+streams-1  | 2026-12-20T15:41:05.619425518Z 15:41:05.618 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] Closed and recycled state
+streams-1  | 2026-12-20T15:41:05.621113560Z 15:41:05.620 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] Suspended running
+streams-1  | 2026-12-20T15:41:05.621705100Z 15:41:05.621 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] Closed and recycled state
+streams-1  | 2026-12-20T15:41:05.623767912Z 15:41:05.623 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] Suspended running
+streams-1  | 2026-12-20T15:41:05.624111853Z 15:41:05.623 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] Closed and recycled state
+streams-1  | 2026-12-20T15:41:05.630585910Z 15:41:05.630 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] Suspended running
+streams-1  | 2026-12-20T15:41:05.630818710Z 15:41:05.630 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] Closed and recycled state
+streams-1  | 2026-12-20T15:41:05.632735482Z 15:41:05.632 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from RUNNING to REBALANCING
+streams-1  | 2026-12-20T15:41:05.632761832Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T15:41:05.640821021Z 15:41:05.637 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_0] Initialized
+streams-1  | 2026-12-20T15:41:05.640888561Z 15:41:05.638 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_2] Initialized
+streams-1  | 2026-12-20T15:41:05.640893251Z 15:41:05.638 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_2] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-2
+streams-1  | 2026-12-20T15:41:05.640896981Z 15:41:05.638 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_2] Initialized
+streams-1  | 2026-12-20T15:41:05.640929891Z 15:41:05.638 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [1_4] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:41:05.640934561Z 15:41:05.638 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_4] Initialized
+streams-1  | 2026-12-20T15:41:05.640937991Z 15:41:05.639 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_4] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:41:05.640941371Z 15:41:05.639 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_4] Initialized
+streams-1  | 2026-12-20T15:41:05.640945021Z 15:41:05.639 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_0] Initialized
+streams-1  | 2026-12-20T15:41:05.641974392Z 15:41:05.641 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_0 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.642080512Z 15:41:05.641 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_2 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.642129282Z 15:41:05.641 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_2 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.642133072Z 15:41:05.641 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_4 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.642388102Z 15:41:05.641 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_4 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.642395512Z 15:41:05.641 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_0 was added to the state updater
+streams-1  | 2026-12-20T15:41:05.668621621Z 15:41:05.668 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-4 initialized as 990.
+streams-1  | 2026-12-20T15:41:05.668663181Z 15:41:05.668 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-4 initialized as 418.
+streams-1  | 2026-12-20T15:41:05.668780801Z 15:41:05.668 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-2 initialized as 877.
+streams-1  | 2026-12-20T15:41:05.668866961Z 15:41:05.668 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-2 initialized as 469.
+streams-1  | 2026-12-20T15:41:05.668875781Z 15:41:05.668 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-0 initialized as 475.
+streams-1  | 2026-12-20T15:41:05.668926131Z 15:41:05.668 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-0 initialized as 1095.
+streams-1  | 2026-12-20T15:41:06.048738358Z Восстановление seen из transfers-alos-seen-changelog-4: оффсеты 0..418
+streams-1  | 2026-12-20T15:41:06.048790828Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 0..990
+streams-1  | 2026-12-20T15:41:06.049396688Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 877..877
+streams-1  | 2026-12-20T15:41:06.049413938Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 1095..1095
+streams-1  | 2026-12-20T15:41:06.049417538Z Восстановление seen из transfers-alos-seen-changelog-0: оффсеты 475..475
+streams-1  | 2026-12-20T15:41:06.049420268Z Восстановление seen из transfers-alos-seen-changelog-2: оффсеты 0..469
+streams-1  | 2026-12-20T15:41:06.057561597Z 15:41:06.054 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-2 to store account-balances with a total number of 0 records
+streams-1  | 2026-12-20T15:41:06.057596217Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 0 записей
+streams-1  | 2026-12-20T15:41:06.103039826Z 15:41:06.102 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-2 to store seen with a total number of 469 records
+streams-1  | 2026-12-20T15:41:06.103620826Z Восстановление seen из transfers-alos-seen-changelog-2 завершено: 469 записей
+streams-1  | 2026-12-20T15:41:06.103635997Z 15:41:06.103 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-0 to store seen with a total number of 0 records
+streams-1  | 2026-12-20T15:41:06.103704537Z Восстановление seen из transfers-alos-seen-changelog-0 завершено: 0 записей
+streams-1  | 2026-12-20T15:41:06.103713347Z 15:41:06.103 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-0 to store account-balances with a total number of 0 records
+streams-1  | 2026-12-20T15:41:06.103784677Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 0 записей
+streams-1  | 2026-12-20T15:41:06.104049747Z 15:41:06.103 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Restoration in progress for 2 partitions. {transfers-alos-account-balances-changelog-4: position=0, end=990, totalRestored=0} {transfers-alos-seen-changelog-4: position=0, end=418, totalRestored=0}
+streams-1  | 2026-12-20T15:41:06.105928989Z 15:41:06.105 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_0 completed restoration
+streams-1  | 2026-12-20T15:41:06.106652710Z 15:41:06.106 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_2 completed restoration
+streams-1  | 2026-12-20T15:41:06.106835070Z 15:41:06.106 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_2 completed restoration
+streams-1  | 2026-12-20T15:41:06.107070200Z 15:41:06.106 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_0 completed restoration
+streams-1  | 2026-12-20T15:41:06.117459801Z 15:41:06.117 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-4 to store account-balances with a total number of 990 records
+streams-1  | 2026-12-20T15:41:06.117525821Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 990 записей
+streams-1  | 2026-12-20T15:41:06.118070542Z 15:41:06.117 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_4 completed restoration
+streams-1  | 2026-12-20T15:41:06.149656976Z 15:41:06.148 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-4 to store seen with a total number of 418 records
+streams-1  | 2026-12-20T15:41:06.149696866Z Восстановление seen из transfers-alos-seen-changelog-4 завершено: 418 записей
+streams-1  | 2026-12-20T15:41:06.149701656Z 15:41:06.149 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_4 completed restoration
+streams-1  | 2026-12-20T15:41:06.157390444Z 15:41:06.157 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_0] Restored and ready to run
+streams-1  | 2026-12-20T15:41:06.160203357Z 15:41:06.159 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_2] Restored and ready to run
+streams-1  | 2026-12-20T15:41:06.167437445Z 15:41:06.167 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_2] Restored and ready to run
+streams-1  | 2026-12-20T15:41:06.175331283Z 15:41:06.175 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_4] Restored and ready to run
+streams-1  | 2026-12-20T15:41:06.178076466Z 15:41:06.177 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_0] Restored and ready to run
+streams-1  | 2026-12-20T15:41:06.196096946Z 15:41:06.195 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_4] Restored and ready to run
+streams-1  | 2026-12-20T15:41:06.196843176Z 15:41:06.196 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from REBALANCING to RUNNING
+streams-1  | 2026-12-20T15:41:06.196937236Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T15:42:06.554383089Z Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | 2026-12-20T15:42:06.679501873Z Topologies:
+streams-1  | 2026-12-20T15:42:06.679606763Z    Sub-topology: 0
+streams-1  | 2026-12-20T15:42:06.679612183Z     Source: transfers (topics: [transfers])
+streams-1  | 2026-12-20T15:42:06.679615363Z       --> deduplicate
+streams-1  | 2026-12-20T15:42:06.679618883Z     Processor: deduplicate (stores: [seen])
+streams-1  | 2026-12-20T15:42:06.679621973Z       --> write-duplicates, write-ledger
+streams-1  | 2026-12-20T15:42:06.679625143Z       <-- transfers
+streams-1  | 2026-12-20T15:42:06.679628173Z     Sink: write-duplicates (topic: alos.duplicates)
+streams-1  | 2026-12-20T15:42:06.679631213Z       <-- deduplicate
+streams-1  | 2026-12-20T15:42:06.679634203Z     Sink: write-ledger (topic: alos.ledger)
+streams-1  | 2026-12-20T15:42:06.679637163Z       <-- deduplicate
+streams-1  | 2026-12-20T15:42:06.679640483Z 
+streams-1  | 2026-12-20T15:42:06.679644423Z   Sub-topology: 1
+streams-1  | 2026-12-20T15:42:06.679648323Z     Source: postings (topics: [alos.ledger])
+streams-1  | 2026-12-20T15:42:06.679652343Z       --> sum
+streams-1  | 2026-12-20T15:42:06.679655393Z     Processor: sum (stores: [account-balances])
+streams-1  | 2026-12-20T15:42:06.679658453Z       --> write-balances
+streams-1  | 2026-12-20T15:42:06.679661553Z       <-- postings
+streams-1  | 2026-12-20T15:42:06.679664643Z     Sink: write-balances (topic: alos.balances)
+streams-1  | 2026-12-20T15:42:06.679667703Z       <-- sum
+streams-1  | 2026-12-20T15:42:06.679670573Z 
+streams-1  | 2026-12-20T15:42:06.679673493Z 
+streams-1  | 2026-12-20T15:42:06.732824430Z 15:42:06.731 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-1  | 2026-12-20T15:42:06.781854953Z 15:42:06.780 WARN StateDirectory - Using an OS temp directory in the state.dir property can cause failures with writing the checkpoint file due to the fact that this directory can be cleared by the OS. Resolved state.dir: [/tmp/kafka-streams]
+streams-1  | 2026-12-20T15:42:07.022002150Z 15:42:07.021 INFO StateDirectory - Reading UUID from process file: b12a7178-490f-410e-9b1d-b52479c74e49
+streams-1  | 2026-12-20T15:42:07.023946282Z 15:42:07.023 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Kafka Streams version: 4.3.1
+streams-1  | 2026-12-20T15:42:07.024006852Z 15:42:07.023 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Kafka Streams commit ID: 26b251a451ce941d
+streams-1  | 2026-12-20T15:42:07.555824122Z 15:42:07.552 WARN StreamsConfig - Processing exception handler is not enabled for the GlobalThread. It's recommended to set `processing.exception.handler.global.enabled` to true to enable it. Enabling the processing exception handler for global state/KTable processing now, ensures future backward compatibility. The processing exception handler will get enabled by default with Apache Kafka 5.0 release.
+streams-1  | 2026-12-20T15:42:07.638948091Z 15:42:07.638 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from CREATED to REBALANCING
+streams-1  | 2026-12-20T15:42:07.639322541Z Состояние приложения: CREATED -> REBALANCING
+streams-1  | 2026-12-20T15:42:08.006971965Z 15:42:08.004 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-0
+streams-1  | 2026-12-20T15:42:08.081287484Z 15:42:08.080 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-2
+streams-1  | 2026-12-20T15:42:08.175328595Z 15:42:08.174 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:42:08.224767988Z 15:42:08.224 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-0
+streams-1  | 2026-12-20T15:42:08.310336970Z 15:42:08.308 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-2
+streams-1  | 2026-12-20T15:42:08.352936895Z 15:42:08.352 INFO ProcessorStateManager - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:42:08.366987880Z 15:42:08.366 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] Started 1 stream threads
+streams-1  | 2026-12-20T15:42:08.372524256Z 15:42:08.372 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] State updater thread started
+streams-1  | 2026-12-20T15:42:11.301946154Z 15:42:11.301 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] Requested to schedule immediate rebalance for new tasks to be safely revoked from current owner.
+streams-1  | 2026-12-20T15:42:11.311818875Z 15:42:11.304 INFO TaskManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] Handle new assignment with:
+streams-1  | 2026-12-20T15:42:11.311855675Z 	New active tasks: []
+streams-1  | 2026-12-20T15:42:11.311861645Z 	New standby tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:42:11.311866555Z 	Existing active tasks: []
+streams-1  | 2026-12-20T15:42:11.311871115Z 	Existing standby tasks: []
+streams-1  | 2026-12-20T15:42:11.391080500Z 15:42:11.390 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-2
+streams-1  | 2026-12-20T15:42:11.391259870Z 15:42:11.390 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] Initialized
+streams-1  | 2026-12-20T15:42:11.393499762Z 15:42:11.393 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_2 was added to the state updater
+streams-1  | 2026-12-20T15:42:11.424857386Z 15:42:11.424 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-0
+streams-1  | 2026-12-20T15:42:11.424896506Z 15:42:11.424 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] Initialized
+streams-1  | 2026-12-20T15:42:11.465261099Z 15:42:11.464 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-0
+streams-1  | 2026-12-20T15:42:11.465387399Z 15:42:11.465 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] Initialized
+streams-1  | 2026-12-20T15:42:11.505433722Z 15:42:11.505 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:42:11.505468222Z 15:42:11.505 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] Initialized
+streams-1  | 2026-12-20T15:42:11.513987141Z 15:42:11.513 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_0 was added to the state updater
+streams-1  | 2026-12-20T15:42:11.514014861Z 15:42:11.513 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_0 was added to the state updater
+streams-1  | 2026-12-20T15:42:11.514018171Z 15:42:11.513 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_4 was added to the state updater
+streams-1  | 2026-12-20T15:42:11.533436452Z 15:42:11.533 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:42:11.533489652Z 15:42:11.533 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] Initialized
+streams-1  | 2026-12-20T15:42:11.558615689Z 15:42:11.557 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-2
+streams-1  | 2026-12-20T15:42:11.558656919Z 15:42:11.558 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] Initialized
+streams-1  | 2026-12-20T15:42:11.561002382Z 15:42:11.560 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from REBALANCING to RUNNING
+streams-1  | 2026-12-20T15:42:11.561038082Z Состояние приложения: REBALANCING -> RUNNING
+streams-1  | 2026-12-20T15:42:11.602134726Z 15:42:11.601 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-1  | 2026-12-20T15:42:11.602191476Z 15:42:11.601 INFO TaskManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] Handle new assignment with:
+streams-1  | 2026-12-20T15:42:11.602195106Z 	New active tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:42:11.602198086Z 	New standby tasks: []
+streams-1  | 2026-12-20T15:42:11.602200546Z 	Existing active tasks: []
+streams-1  | 2026-12-20T15:42:11.602203026Z 	Existing standby tasks: [1_0, 0_4, 1_4, 0_2, 1_2, 0_0]
+streams-1  | 2026-12-20T15:42:11.994794626Z 15:42:11.994 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_4 was added to the state updater
+streams-1  | 2026-12-20T15:42:11.994895867Z 15:42:11.994 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_2 was added to the state updater
+streams-1  | 2026-12-20T15:42:11.997063769Z 15:42:11.996 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_0 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:42:11.997272289Z 15:42:11.997 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_2 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:42:11.997767070Z 15:42:11.997 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_2 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:42:11.998789731Z 15:42:11.997 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 1_4 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:42:11.998806631Z 15:42:11.998 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_0 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:42:11.998810181Z 15:42:11.998 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Standby task 0_4 was removed from the updating tasks.
+streams-1  | 2026-12-20T15:42:11.999530102Z 15:42:11.999 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] Suspended running
+streams-1  | 2026-12-20T15:42:12.000308982Z 15:42:12.000 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_2] Closed and recycled state
+streams-1  | 2026-12-20T15:42:12.012377275Z 15:42:12.011 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] Suspended running
+streams-1  | 2026-12-20T15:42:12.012639486Z 15:42:12.012 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_0] Closed and recycled state
+streams-1  | 2026-12-20T15:42:12.014302527Z 15:42:12.014 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] Suspended running
+streams-1  | 2026-12-20T15:42:12.014779538Z 15:42:12.014 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_0] Closed and recycled state
+streams-1  | 2026-12-20T15:42:12.016909810Z 15:42:12.016 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] Suspended running
+streams-1  | 2026-12-20T15:42:12.019795113Z 15:42:12.017 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [0_4] Closed and recycled state
+streams-1  | 2026-12-20T15:42:12.019824733Z 15:42:12.019 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] Suspended running
+streams-1  | 2026-12-20T15:42:12.019829003Z 15:42:12.019 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_2] Closed and recycled state
+streams-1  | 2026-12-20T15:42:12.024651428Z 15:42:12.021 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] Suspended running
+streams-1  | 2026-12-20T15:42:12.024693398Z 15:42:12.021 INFO StandbyTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] standby-task [1_4] Closed and recycled state
+streams-1  | 2026-12-20T15:42:12.024698158Z 15:42:12.023 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from RUNNING to REBALANCING
+streams-1  | 2026-12-20T15:42:12.024701498Z Состояние приложения: RUNNING -> REBALANCING
+streams-1  | 2026-12-20T15:42:12.034754919Z 15:42:12.030 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_0] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-0
+streams-1  | 2026-12-20T15:42:12.034796019Z 15:42:12.030 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_0] Initialized
+streams-1  | 2026-12-20T15:42:12.034800449Z 15:42:12.031 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [0_4] State store seen initialized from checkpoint with offset null at changelog transfers-alos-seen-changelog-4
+streams-1  | 2026-12-20T15:42:12.034803949Z 15:42:12.031 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_4] Initialized
+streams-1  | 2026-12-20T15:42:12.034807199Z 15:42:12.031 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_0 was added to the state updater
+streams-1  | 2026-12-20T15:42:12.034810669Z 15:42:12.032 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [1_4] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-4
+streams-1  | 2026-12-20T15:42:12.034814419Z 15:42:12.032 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_4] Initialized
+streams-1  | 2026-12-20T15:42:12.034817499Z 15:42:12.032 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_0] Initialized
+streams-1  | 2026-12-20T15:42:12.034820619Z 15:42:12.032 INFO ProcessorStateManager - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] stream-task [1_2] State store account-balances initialized from checkpoint with offset null at changelog transfers-alos-account-balances-changelog-2
+streams-1  | 2026-12-20T15:42:12.034844979Z 15:42:12.032 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_2] Initialized
+streams-1  | 2026-12-20T15:42:12.034849679Z 15:42:12.033 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_2] Initialized
+streams-1  | 2026-12-20T15:42:12.072418150Z 15:42:12.072 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-0 initialized as 932.
+streams-1  | 2026-12-20T15:42:12.080809639Z Восстановление seen из transfers-alos-seen-changelog-0: оффсеты 0..932
+streams-1  | 2026-12-20T15:42:12.113870784Z 15:42:12.113 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-0 to store seen with a total number of 932 records
+streams-1  | 2026-12-20T15:42:12.113909204Z Восстановление seen из transfers-alos-seen-changelog-0 завершено: 932 записей
+streams-1  | 2026-12-20T15:42:12.115160525Z 15:42:12.114 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_0 completed restoration
+streams-1  | 2026-12-20T15:42:12.115497176Z 15:42:12.115 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_4 was added to the state updater
+streams-1  | 2026-12-20T15:42:12.115741616Z 15:42:12.115 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_4 was added to the state updater
+streams-1  | 2026-12-20T15:42:12.115750706Z 15:42:12.115 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_0 was added to the state updater
+streams-1  | 2026-12-20T15:42:12.115901526Z 15:42:12.115 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_2 was added to the state updater
+streams-1  | 2026-12-20T15:42:12.116171036Z 15:42:12.116 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_2 was added to the state updater
+streams-1  | 2026-12-20T15:42:12.124804016Z 15:42:12.124 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-4 initialized as 2015.
+streams-1  | 2026-12-20T15:42:12.124968366Z 15:42:12.124 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-4 initialized as 932.
+streams-1  | 2026-12-20T15:42:12.125160216Z 15:42:12.124 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-2 initialized as 1713.
+streams-1  | 2026-12-20T15:42:12.125337756Z 15:42:12.125 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-2 initialized as 915.
+streams-1  | 2026-12-20T15:42:12.125539157Z 15:42:12.125 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-0 initialized as 2201.
+streams-1  | 2026-12-20T15:42:12.148032111Z 15:42:12.147 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_0] Restored and ready to run
+streams-1  | 2026-12-20T15:42:12.303038847Z Восстановление seen из transfers-alos-seen-changelog-4: оффсеты 0..932
+streams-1  | 2026-12-20T15:42:12.303075497Z Восстановление seen из transfers-alos-seen-changelog-2: оффсеты 915..915
+streams-1  | 2026-12-20T15:42:12.303078937Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 0..2015
+streams-1  | 2026-12-20T15:42:12.303081687Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 0..1713
+streams-1  | 2026-12-20T15:42:12.303093117Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 1000..2201
+streams-1  | 2026-12-20T15:42:12.362070910Z 15:42:12.361 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-4 to store seen with a total number of 932 records
+streams-1  | 2026-12-20T15:42:12.362600310Z Восстановление seen из transfers-alos-seen-changelog-4 завершено: 932 записей
+streams-1  | 2026-12-20T15:42:12.362849901Z 15:42:12.362 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-2 to store seen with a total number of 0 records
+streams-1  | 2026-12-20T15:42:12.363323831Z Восстановление seen из transfers-alos-seen-changelog-2 завершено: 0 записей
+streams-1  | 2026-12-20T15:42:12.363733982Z 15:42:12.363 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Restoration in progress for 3 partitions. {transfers-alos-account-balances-changelog-4: position=0, end=2015, totalRestored=0} {transfers-alos-account-balances-changelog-2: position=0, end=1713, totalRestored=0} {transfers-alos-account-balances-changelog-0: position=1000, end=2201, totalRestored=0}
+streams-1  | 2026-12-20T15:42:12.364423802Z 15:42:12.364 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_4 completed restoration
+streams-1  | 2026-12-20T15:42:12.365096203Z 15:42:12.364 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 0_2 completed restoration
+streams-1  | 2026-12-20T15:42:12.379691129Z 15:42:12.379 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-2 to store account-balances with a total number of 1713 records
+streams-1  | 2026-12-20T15:42:12.380259099Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 1713 записей
+streams-1  | 2026-12-20T15:42:12.384499844Z 15:42:12.381 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_2 completed restoration
+streams-1  | 2026-12-20T15:42:12.389491679Z 15:42:12.388 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-0 to store account-balances with a total number of 1201 records
+streams-1  | 2026-12-20T15:42:12.389592459Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 1201 записей
+streams-1  | 2026-12-20T15:42:12.390318370Z 15:42:12.389 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_0 completed restoration
+streams-1  | 2026-12-20T15:42:12.403124864Z 15:42:12.402 INFO StoreChangelogReader - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-4 to store account-balances with a total number of 2015 records
+streams-1  | 2026-12-20T15:42:12.405434486Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 2015 записей
+streams-1  | 2026-12-20T15:42:12.405488106Z 15:42:12.403 INFO DefaultStateUpdater - state-updater [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StateUpdater-1] Stateful active task 1_4 completed restoration
+streams-1  | 2026-12-20T15:42:12.408237309Z 15:42:12.407 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_4] Restored and ready to run
+streams-1  | 2026-12-20T15:42:12.413293015Z 15:42:12.412 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_0] Restored and ready to run
+streams-1  | 2026-12-20T15:42:12.416547158Z 15:42:12.415 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_2] Restored and ready to run
+streams-1  | 2026-12-20T15:42:12.418950221Z 15:42:12.418 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [0_2] Restored and ready to run
+streams-1  | 2026-12-20T15:42:12.431481294Z 15:42:12.431 INFO StreamTask - stream-thread [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1] task [1_4] Restored and ready to run
+streams-1  | 2026-12-20T15:42:12.431872815Z 15:42:12.431 INFO KafkaStreams - stream-client [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49] State transition from REBALANCING to RUNNING
+streams-1  | 2026-12-20T15:42:12.434421597Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:41:04.758722866Z 15:41:04.757 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 0_2 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:41:04.758726436Z 15:41:04.757 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 0_0 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:41:04.758730016Z 15:41:04.757 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 1_2 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:41:04.758734016Z 15:41:04.757 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 1_4 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:41:04.758743346Z 15:41:04.757 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 1_0 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:41:04.758747006Z 15:41:04.757 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 0_0 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:41:04.758750666Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 0_2 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:41:04.758754296Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 0_4 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:41:04.758758306Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 1_0 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:41:04.758761946Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 1_2 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:41:04.758765616Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 1_4 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:41:04.758888066Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Requesting followup rebalance be scheduled immediately by transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125 due to tasks changing ownership.
+streams-2  | 2026-12-20T15:41:04.758926766Z 15:41:04.758 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client b12a7178-490f-410e-9b1d-b52479c74e49 per-consumer assignment:
+streams-2  | 2026-12-20T15:41:04.759487847Z 	prev owned active {}
+streams-2  | 2026-12-20T15:41:04.759495437Z 	prev owned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:04.759507917Z 	assigned active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:04.759511487Z 	revoking active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:04.759514817Z 	assigned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:04.759518067Z 
+streams-2  | 2026-12-20T15:41:04.759523977Z 15:41:04.759 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-2  | 2026-12-20T15:41:04.759527337Z 	prev owned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]}
+streams-2  | 2026-12-20T15:41:04.759530627Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[]}
+streams-2  | 2026-12-20T15:41:04.759533787Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:41:04.759537037Z 	revoking active {}
+streams-2  | 2026-12-20T15:41:04.759540147Z 	assigned standby {}
+streams-2  | 2026-12-20T15:41:04.759543157Z 
+streams-2  | 2026-12-20T15:41:04.759546167Z 15:41:04.759 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Finished unstable assignment of tasks, a followup rebalance will be scheduled.
+streams-2  | 2026-12-20T15:41:04.773446272Z 15:41:04.772 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from RUNNING to REBALANCING
+streams-2  | 2026-12-20T15:41:04.774596513Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T15:41:04.801507212Z 15:41:04.800 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Suspended from RUNNING
+streams-2  | 2026-12-20T15:41:04.801542752Z 15:41:04.800 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Suspended from RUNNING
+streams-2  | 2026-12-20T15:41:04.801546152Z 15:41:04.801 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Suspended from RUNNING
+streams-2  | 2026-12-20T15:41:04.802047502Z 15:41:04.801 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Suspended from RUNNING
+streams-2  | 2026-12-20T15:41:04.804515225Z 15:41:04.802 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Suspended from RUNNING
+streams-2  | 2026-12-20T15:41:04.804544365Z 15:41:04.802 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Suspended from RUNNING
+streams-2  | 2026-12-20T15:41:04.804564785Z 15:41:04.802 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:41:04.804568345Z 15:41:04.803 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:41:04.804571035Z 	New active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:41:04.804574065Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:41:04.804576605Z 	Existing active tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 0_1, 1_2, 1_1, 0_0]
+streams-2  | 2026-12-20T15:41:04.804579235Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:41:04.836788960Z 15:41:04.836 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_0] Closing record collector clean
+streams-2  | 2026-12-20T15:41:04.837068960Z 15:41:04.836 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Closed clean
+streams-2  | 2026-12-20T15:41:04.906122704Z 15:41:04.903 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_2] Closing record collector clean
+streams-2  | 2026-12-20T15:41:04.906174584Z 15:41:04.904 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Closed clean
+streams-2  | 2026-12-20T15:41:04.968715921Z 15:41:04.968 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_4] Closing record collector clean
+streams-2  | 2026-12-20T15:41:04.969059511Z 15:41:04.968 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Closed clean
+streams-2  | 2026-12-20T15:41:04.988581892Z 15:41:04.988 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_0] Closing record collector clean
+streams-2  | 2026-12-20T15:41:04.989271233Z 15:41:04.989 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Closed clean
+streams-2  | 2026-12-20T15:41:05.064921024Z 15:41:05.064 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_2] Closing record collector clean
+streams-2  | 2026-12-20T15:41:05.065069434Z 15:41:05.064 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Closed clean
+streams-2  | 2026-12-20T15:41:05.101073773Z 15:41:05.100 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_4] Closing record collector clean
+streams-2  | 2026-12-20T15:41:05.101216673Z 15:41:05.100 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Closed clean
+streams-2  | 2026-12-20T15:41:05.115849708Z 15:41:05.111 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-2  | 2026-12-20T15:41:05.115886668Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:41:05.252062994Z 15:41:05.251 INFO RepartitionTopics - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-2  | 2026-12-20T15:41:05.263455207Z 15:41:05.263 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] 2 client nodes and 2 consumers participating in this rebalance: 
+streams-2  | 2026-12-20T15:41:05.263496327Z b12a7178-490f-410e-9b1d-b52479c74e49: [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125]
+streams-2  | 2026-12-20T15:41:05.263501157Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-2  | 2026-12-20T15:41:05.263504937Z 15:41:05.263 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-2  | 2026-12-20T15:41:05.263508957Z and stateless tasks: []
+streams-2  | 2026-12-20T15:41:05.263512347Z 15:41:05.263 INFO AssignorConfiguration - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-2  | 2026-12-20T15:41:05.264027007Z 15:41:05.263 INFO HighAvailabilityTaskAssignor - Decided on assignment: {b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=0, 0_2=0, 0_4=0, 1_0=1095, 1_2=877, 1_4=0]) taskLagTotals: ([0_0=475, 0_1=513, 0_2=469, 0_3=450, 0_4=418, 0_5=493, 1_0=0, 1_1=1170, 1_2=0, 1_3=886, 1_4=990, 1_5=791]) clientTags: ([]) capacity: 1 assigned: 6], 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=475, 0_1=-2, 0_2=469, 0_3=-2, 0_4=418, 0_5=-2, 1_0=1095, 1_1=-2, 1_2=877, 1_3=-2, 1_4=990, 1_5=-2]) taskLagTotals: ([0_0=0, 0_1=-2, 0_2=0, 0_3=-2, 0_4=0, 0_5=-2, 1_0=0, 1_1=-2, 1_2=0, 1_3=-2, 1_4=0, 1_5=-2]) clientTags: ([]) capacity: 1 assigned: 6]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:41:05.264384878Z 15:41:05.264 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 2 client nodes.
+streams-2  | 2026-12-20T15:41:05.264475998Z 15:41:05.264 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assignment of tasks to nodes: b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:41:05.264483098Z 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:41:05.266027949Z 15:41:05.264 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client b12a7178-490f-410e-9b1d-b52479c74e49 per-consumer assignment:
+streams-2  | 2026-12-20T15:41:05.266050159Z 	prev owned active {}
+streams-2  | 2026-12-20T15:41:05.266055009Z 	prev owned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:05.266079809Z 	assigned active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-e8fbc7c4-5661-42e6-b04c-475d4b0ab125=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:05.266083859Z 	revoking active {}
+streams-2  | 2026-12-20T15:41:05.266087169Z 	assigned standby {}
+streams-2  | 2026-12-20T15:41:05.266090239Z 
+streams-2  | 2026-12-20T15:41:05.266554200Z 15:41:05.266 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-2  | 2026-12-20T15:41:05.266569250Z 	prev owned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:41:05.266573580Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:05.266577290Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:41:05.266580880Z 	revoking active {}
+streams-2  | 2026-12-20T15:41:05.266584150Z 	assigned standby {}
+streams-2  | 2026-12-20T15:41:05.266587370Z 
+streams-2  | 2026-12-20T15:41:05.266590710Z 15:41:05.266 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+streams-2  | 2026-12-20T15:41:05.280790375Z 15:41:05.280 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:41:05.281622796Z 15:41:05.280 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:41:05.281645156Z 	New active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:41:05.281649606Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:41:05.281652826Z 	Existing active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:41:05.281655956Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:41:05.281659076Z 15:41:05.281 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from RUNNING to REBALANCING
+streams-2  | 2026-12-20T15:41:05.281662406Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T15:41:05.298981355Z 15:41:05.297 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-2  | 2026-12-20T15:41:05.299022645Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:41:56.268398711Z 15:41:56.267 INFO RepartitionTopics - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-2  | 2026-12-20T15:41:56.280109374Z 15:41:56.279 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] 1 client nodes and 1 consumers participating in this rebalance: 
+streams-2  | 2026-12-20T15:41:56.280175604Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-2  | 2026-12-20T15:41:56.280180474Z 15:41:56.279 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-2  | 2026-12-20T15:41:56.280183934Z and stateless tasks: []
+streams-2  | 2026-12-20T15:41:56.280186894Z 15:41:56.279 INFO AssignorConfiguration - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-2  | 2026-12-20T15:41:56.281977186Z 15:41:56.280 INFO HighAvailabilityTaskAssignor - Decided on assignment: {05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=475, 0_1=-2, 0_2=469, 0_3=-2, 0_4=418, 0_5=-2, 1_0=1095, 1_1=-2, 1_2=877, 1_3=-2, 1_4=990, 1_5=-2]) taskLagTotals: ([0_0=281, 0_1=-2, 0_2=268, 0_3=-2, 0_4=338, 0_5=-2, 1_0=640, 1_1=-2, 1_2=534, 1_3=-2, 1_4=616, 1_5=-2]) clientTags: ([]) capacity: 1 assigned: 12]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:41:56.282048806Z 15:41:56.280 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 1 client nodes.
+streams-2  | 2026-12-20T15:41:56.282055416Z 15:41:56.280 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assignment of tasks to nodes: 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:41:56.282537386Z 15:41:56.281 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-2  | 2026-12-20T15:41:56.282553476Z 	prev owned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:41:56.282557836Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:41:56.282561286Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_5, 1_5, 0_4, 0_3, 1_4, 1_3, 0_2, 0_1, 1_2, 1_1, 0_0]}
+streams-2  | 2026-12-20T15:41:56.282581976Z 	revoking active {}
+streams-2  | 2026-12-20T15:41:56.282585576Z 	assigned standby {}
+streams-2  | 2026-12-20T15:41:56.282588806Z 
+streams-2  | 2026-12-20T15:41:56.282591936Z 15:41:56.281 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+streams-2  | 2026-12-20T15:41:56.288747643Z 15:41:56.286 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:41:56.288827673Z 15:41:56.287 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:41:56.288832503Z 	New active tasks: [1_0, 0_5, 0_4, 1_5, 0_3, 1_4, 0_2, 1_3, 0_1, 1_2, 0_0, 1_1]
+streams-2  | 2026-12-20T15:41:56.288836103Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:41:56.288839003Z 	Existing active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:41:56.288841873Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:41:56.306783342Z 15:41:56.300 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from RUNNING to REBALANCING
+streams-2  | 2026-12-20T15:41:56.306832102Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T15:41:56.357843917Z 15:41:56.357 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_4] State store seen initialized from checkpoint with offset 417 at changelog transfers-alos-seen-changelog-4
+streams-2  | 2026-12-20T15:41:56.357878657Z 15:41:56.357 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Initialized
+streams-2  | 2026-12-20T15:41:56.358391487Z 15:41:56.357 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_4 was added to the state updater
+streams-2  | 2026-12-20T15:41:56.361446611Z 15:41:56.359 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-4 initialized as 756.
+streams-2  | 2026-12-20T15:41:56.361493641Z Восстановление seen из transfers-alos-seen-changelog-4: оффсеты 418..756
+streams-2  | 2026-12-20T15:41:56.367642987Z 15:41:56.366 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-4 to store seen with a total number of 338 records
+streams-2  | 2026-12-20T15:41:56.367726087Z Восстановление seen из transfers-alos-seen-changelog-4 завершено: 338 записей
+streams-2  | 2026-12-20T15:41:56.367905758Z 15:41:56.367 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_4 completed restoration
+streams-2  | 2026-12-20T15:41:56.409215482Z 15:41:56.408 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_2] State store seen initialized from checkpoint with offset 468 at changelog transfers-alos-seen-changelog-2
+streams-2  | 2026-12-20T15:41:56.409270342Z 15:41:56.408 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Initialized
+streams-2  | 2026-12-20T15:41:56.409276682Z 15:41:56.408 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_2 was added to the state updater
+streams-2  | 2026-12-20T15:41:56.412279845Z 15:41:56.410 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-2 initialized as 737.
+streams-2  | 2026-12-20T15:41:56.412336515Z Восстановление seen из transfers-alos-seen-changelog-2: оффсеты 469..737
+streams-2  | 2026-12-20T15:41:56.418518982Z 15:41:56.417 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-2 to store seen with a total number of 268 records
+streams-2  | 2026-12-20T15:41:56.418553372Z Восстановление seen из transfers-alos-seen-changelog-2 завершено: 268 записей
+streams-2  | 2026-12-20T15:41:56.418557772Z 15:41:56.417 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_2 completed restoration
+streams-2  | 2026-12-20T15:41:56.456141002Z 15:41:56.455 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_0] State store seen initialized from checkpoint with offset 474 at changelog transfers-alos-seen-changelog-0
+streams-2  | 2026-12-20T15:41:56.456168572Z 15:41:56.455 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Initialized
+streams-2  | 2026-12-20T15:41:56.456300382Z 15:41:56.456 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_0 was added to the state updater
+streams-2  | 2026-12-20T15:41:56.458554175Z 15:41:56.458 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-seen-changelog-0 initialized as 756.
+streams-2  | 2026-12-20T15:41:56.459386746Z Восстановление seen из transfers-alos-seen-changelog-0: оффсеты 475..756
+streams-2  | 2026-12-20T15:41:56.478332826Z 15:41:56.478 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_0] State store account-balances initialized from checkpoint with offset 1094 at changelog transfers-alos-account-balances-changelog-0
+streams-2  | 2026-12-20T15:41:56.478407216Z 15:41:56.478 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Initialized
+streams-2  | 2026-12-20T15:41:56.501078920Z 15:41:56.500 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_4] State store account-balances initialized from checkpoint with offset 989 at changelog transfers-alos-account-balances-changelog-4
+streams-2  | 2026-12-20T15:41:56.501111200Z 15:41:56.500 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Initialized
+streams-2  | 2026-12-20T15:41:56.522874824Z 15:41:56.522 INFO ProcessorStateManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_2] State store account-balances initialized from checkpoint with offset 876 at changelog transfers-alos-account-balances-changelog-2
+streams-2  | 2026-12-20T15:41:56.522907364Z 15:41:56.522 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Initialized
+streams-2  | 2026-12-20T15:41:56.525985437Z 15:41:56.525 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Restored and ready to run
+streams-2  | 2026-12-20T15:41:56.527622139Z 15:41:56.527 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Restored and ready to run
+streams-2  | 2026-12-20T15:41:56.559046962Z 15:41:56.558 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Restoration in progress for 1 partitions. {transfers-alos-seen-changelog-0: position=475, end=756, totalRestored=0}
+streams-2  | 2026-12-20T15:41:56.559232693Z 15:41:56.558 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_0 was added to the state updater
+streams-2  | 2026-12-20T15:41:56.559241673Z 15:41:56.559 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_4 was added to the state updater
+streams-2  | 2026-12-20T15:41:56.559245483Z 15:41:56.559 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_2 was added to the state updater
+streams-2  | 2026-12-20T15:41:56.562061136Z 15:41:56.561 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-4 initialized as 1606.
+streams-2  | 2026-12-20T15:41:56.562103356Z 15:41:56.561 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-2 initialized as 1411.
+streams-2  | 2026-12-20T15:41:56.562109896Z 15:41:56.561 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] End offset for changelog transfers-alos-account-balances-changelog-0 initialized as 1735.
+streams-2  | 2026-12-20T15:41:56.562124076Z Восстановление account-balances из transfers-alos-account-balances-changelog-0: оффсеты 1095..1735
+streams-2  | 2026-12-20T15:41:56.563491697Z Восстановление account-balances из transfers-alos-account-balances-changelog-2: оффсеты 877..1411
+streams-2  | 2026-12-20T15:41:56.563523417Z Восстановление account-balances из transfers-alos-account-balances-changelog-4: оффсеты 990..1606
+streams-2  | 2026-12-20T15:41:56.571257765Z 15:41:56.570 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-2 to store account-balances with a total number of 534 records
+streams-2  | 2026-12-20T15:41:56.571441346Z Восстановление account-balances из transfers-alos-account-balances-changelog-2 завершено: 534 записей
+streams-2  | 2026-12-20T15:41:56.571950766Z 15:41:56.571 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_2 completed restoration
+streams-2  | 2026-12-20T15:41:56.620086698Z 15:41:56.619 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Restored and ready to run
+streams-2  | 2026-12-20T15:41:56.747745784Z 15:41:56.741 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-4 to store account-balances with a total number of 616 records
+streams-2  | 2026-12-20T15:41:56.747797894Z Восстановление account-balances из transfers-alos-account-balances-changelog-4 завершено: 616 записей
+streams-2  | 2026-12-20T15:41:56.747829275Z 15:41:56.742 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_4 completed restoration
+streams-2  | 2026-12-20T15:41:56.747832845Z 15:41:56.745 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-account-balances-changelog-0 to store account-balances with a total number of 640 records
+streams-2  | 2026-12-20T15:41:56.747835685Z Восстановление account-balances из transfers-alos-account-balances-changelog-0 завершено: 640 записей
+streams-2  | 2026-12-20T15:41:56.747839025Z 15:41:56.745 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 1_0 completed restoration
+streams-2  | 2026-12-20T15:41:56.750009577Z 15:41:56.749 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Restored and ready to run
+streams-2  | 2026-12-20T15:41:56.751108208Z 15:41:56.750 INFO StoreChangelogReader - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Finished restoring changelog transfers-alos-seen-changelog-0 to store seen with a total number of 281 records
+streams-2  | 2026-12-20T15:41:56.751134178Z Восстановление seen из transfers-alos-seen-changelog-0 завершено: 281 записей
+streams-2  | 2026-12-20T15:41:56.751530388Z 15:41:56.751 INFO DefaultStateUpdater - state-updater [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StateUpdater-1] Stateful active task 0_0 completed restoration
+streams-2  | 2026-12-20T15:41:56.756173993Z 15:41:56.755 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Restored and ready to run
+streams-2  | 2026-12-20T15:41:56.759550667Z 15:41:56.758 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Restored and ready to run
+streams-2  | 2026-12-20T15:41:56.759587137Z 15:41:56.759 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-2  | 2026-12-20T15:41:56.759590667Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:42:11.281841293Z 15:42:11.281 INFO RepartitionTopics - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-2  | 2026-12-20T15:42:11.288591480Z 15:42:11.288 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] 2 client nodes and 2 consumers participating in this rebalance: 
+streams-2  | 2026-12-20T15:42:11.288641240Z b12a7178-490f-410e-9b1d-b52479c74e49: [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1]
+streams-2  | 2026-12-20T15:42:11.288648090Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-2  | 2026-12-20T15:42:11.288653260Z 15:42:11.288 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-2  | 2026-12-20T15:42:11.288682280Z and stateless tasks: []
+streams-2  | 2026-12-20T15:42:11.288686900Z 15:42:11.288 INFO AssignorConfiguration - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-2  | 2026-12-20T15:42:11.289534211Z 15:42:11.289 INFO HighAvailabilityTaskAssignor - Decided on assignment: {b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=0, 0_2=0, 0_4=0, 1_0=0, 1_2=0, 1_4=0]) taskLagTotals: ([0_0=932, 0_1=999, 0_2=914, 0_3=885, 0_4=931, 0_5=1001, 1_0=2201, 1_1=2373, 1_2=1711, 1_3=1599, 1_4=2014, 1_5=1622]) clientTags: ([]) capacity: 1 assigned: 6], 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_0, 0_1, 0_2, 0_3, 0_4, 0_5, 1_0, 1_1, 1_2, 1_3, 1_4, 1_5]) prevStandbyTasks: ([]) changelogOffsetTotalsByTask: ([0_0=-2, 0_1=-2, 0_2=-2, 0_3=-2, 0_4=-2, 0_5=-2, 1_0=-2, 1_1=-2, 1_2=-2, 1_3=-2, 1_4=-2, 1_5=-2]) taskLagTotals: ([0_0=-2, 0_1=-2, 0_2=-2, 0_3=-2, 0_4=-2, 0_5=-2, 1_0=-2, 1_1=-2, 1_2=-2, 1_3=-2, 1_4=-2, 1_5=-2]) clientTags: ([]) capacity: 1 assigned: 6]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:42:11.289642111Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 2 client nodes.
+streams-2  | 2026-12-20T15:42:11.289751631Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assignment of tasks to nodes: b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:42:11.289760221Z 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:42:11.289763851Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 0_2 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:42:11.289868901Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 0_4 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:42:11.289874421Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 0_0 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:42:11.290098562Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 1_2 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:42:11.290107842Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 1_4 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:42:11.290135332Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Removing task 1_0 from transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 active assignment until it is safely revoked in followup rebalance
+streams-2  | 2026-12-20T15:42:11.290211912Z 15:42:11.289 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 0_0 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:42:11.290216832Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 0_2 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:42:11.290289882Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 0_4 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:42:11.290294652Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 1_0 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:42:11.290298822Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 1_2 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:42:11.290302592Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Adding removed stateful active task 1_4 as a standby for transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 until it is revoked and can be transitioned to active in a followup rebalance
+streams-2  | 2026-12-20T15:42:11.290306612Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Requesting followup rebalance be scheduled immediately by transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1 due to tasks changing ownership.
+streams-2  | 2026-12-20T15:42:11.290550522Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client b12a7178-490f-410e-9b1d-b52479c74e49 per-consumer assignment:
+streams-2  | 2026-12-20T15:42:11.290584642Z 	prev owned active {}
+streams-2  | 2026-12-20T15:42:11.290589642Z 	prev owned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.290593032Z 	assigned active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.290596452Z 	revoking active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.290599822Z 	assigned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.290603122Z 
+streams-2  | 2026-12-20T15:42:11.291037153Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-2  | 2026-12-20T15:42:11.291045413Z 	prev owned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]}
+streams-2  | 2026-12-20T15:42:11.291049413Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[]}
+streams-2  | 2026-12-20T15:42:11.291068473Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:42:11.291071993Z 	revoking active {}
+streams-2  | 2026-12-20T15:42:11.291075203Z 	assigned standby {}
+streams-2  | 2026-12-20T15:42:11.291078383Z 
+streams-2  | 2026-12-20T15:42:11.291081403Z 15:42:11.290 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Finished unstable assignment of tasks, a followup rebalance will be scheduled.
+streams-2  | 2026-12-20T15:42:11.296035298Z 15:42:11.295 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from RUNNING to REBALANCING
+streams-2  | 2026-12-20T15:42:11.296077088Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T15:42:11.317853171Z 15:42:11.315 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Suspended from RUNNING
+streams-2  | 2026-12-20T15:42:11.317889711Z 15:42:11.316 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Suspended from RUNNING
+streams-2  | 2026-12-20T15:42:11.317893271Z 15:42:11.316 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Suspended from RUNNING
+streams-2  | 2026-12-20T15:42:11.317896201Z 15:42:11.317 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Suspended from RUNNING
+streams-2  | 2026-12-20T15:42:11.317899401Z 15:42:11.317 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Suspended from RUNNING
+streams-2  | 2026-12-20T15:42:11.318473352Z 15:42:11.318 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Suspended from RUNNING
+streams-2  | 2026-12-20T15:42:11.318513742Z 15:42:11.318 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:42:11.318598972Z 15:42:11.318 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:42:11.318613192Z 	New active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:42:11.318617482Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:42:11.318621932Z 	Existing active tasks: [1_0, 0_5, 0_4, 1_5, 0_3, 1_4, 0_2, 1_3, 0_1, 1_2, 0_0, 1_1]
+streams-2  | 2026-12-20T15:42:11.318626292Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:42:11.348810365Z 15:42:11.347 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_0] Closing record collector clean
+streams-2  | 2026-12-20T15:42:11.348933055Z 15:42:11.347 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_0] Closed clean
+streams-2  | 2026-12-20T15:42:11.379866628Z 15:42:11.379 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_2] Closing record collector clean
+streams-2  | 2026-12-20T15:42:11.380008568Z 15:42:11.379 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_2] Closed clean
+streams-2  | 2026-12-20T15:42:11.407436277Z 15:42:11.406 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [0_4] Closing record collector clean
+streams-2  | 2026-12-20T15:42:11.407500097Z 15:42:11.407 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [0_4] Closed clean
+streams-2  | 2026-12-20T15:42:11.437048699Z 15:42:11.436 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_0] Closing record collector clean
+streams-2  | 2026-12-20T15:42:11.437081269Z 15:42:11.436 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_0] Closed clean
+streams-2  | 2026-12-20T15:42:11.449496442Z 15:42:11.449 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_2] Closing record collector clean
+streams-2  | 2026-12-20T15:42:11.449815263Z 15:42:11.449 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_2] Closed clean
+streams-2  | 2026-12-20T15:42:11.464968999Z 15:42:11.464 INFO RecordCollectorImpl - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] stream-task [1_4] Closing record collector clean
+streams-2  | 2026-12-20T15:42:11.465017109Z 15:42:11.464 INFO StreamTask - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] task [1_4] Closed clean
+streams-2  | 2026-12-20T15:42:11.470501875Z 15:42:11.469 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-2  | 2026-12-20T15:42:11.470559565Z Состояние приложения: REBALANCING -> RUNNING
+streams-2  | 2026-12-20T15:42:11.587309980Z 15:42:11.587 INFO RepartitionTopics - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Skipping the repartition topic validation since there are no repartition topics.
+streams-2  | 2026-12-20T15:42:11.595042178Z 15:42:11.594 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] 2 client nodes and 2 consumers participating in this rebalance: 
+streams-2  | 2026-12-20T15:42:11.595087088Z b12a7178-490f-410e-9b1d-b52479c74e49: [transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1]
+streams-2  | 2026-12-20T15:42:11.595091508Z 05723e37-5f21-438e-9be3-ca72eeb0c072: [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94].
+streams-2  | 2026-12-20T15:42:11.595095038Z 15:42:11.594 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigning stateful tasks: [1_0, 0_5, 1_5, 0_4, 1_4, 0_3, 1_3, 0_2, 1_2, 0_1, 1_1, 0_0]
+streams-2  | 2026-12-20T15:42:11.595098298Z and stateless tasks: []
+streams-2  | 2026-12-20T15:42:11.595101258Z 15:42:11.594 INFO AssignorConfiguration - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No custom task assignors found, defaulting to internal task assignment with internal.task.assignor.class
+streams-2  | 2026-12-20T15:42:11.596950780Z 15:42:11.595 INFO HighAvailabilityTaskAssignor - Decided on assignment: {b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([]) prevActiveTasks: ([]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=0, 0_2=915, 0_4=0, 1_0=0, 1_2=0, 1_4=0]) taskLagTotals: ([0_0=932, 0_1=1004, 0_2=0, 0_3=887, 0_4=932, 0_5=1003, 1_0=2201, 1_1=2377, 1_2=1713, 1_3=1605, 1_4=2015, 1_5=1623]) clientTags: ([]) capacity: 1 assigned: 6], 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([]) prevActiveTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) prevStandbyTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) changelogOffsetTotalsByTask: ([0_0=932, 0_1=-2, 0_2=915, 0_3=-2, 0_4=932, 0_5=-2, 1_0=2201, 1_1=-2, 1_2=1713, 1_3=-2, 1_4=2015, 1_5=-2]) taskLagTotals: ([0_0=0, 0_1=-2, 0_2=0, 0_3=-2, 0_4=0, 0_5=-2, 1_0=0, 1_1=-2, 1_2=0, 1_3=-2, 1_4=0, 1_5=-2]) clientTags: ([]) capacity: 1 assigned: 6]} with no followup probing rebalance.
+streams-2  | 2026-12-20T15:42:11.597005840Z 15:42:11.595 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assigned 12 total tasks including 12 stateful tasks to 2 client nodes.
+streams-2  | 2026-12-20T15:42:11.597010870Z 15:42:11.595 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Assignment of tasks to nodes: b12a7178-490f-410e-9b1d-b52479c74e49=[activeTasks: ([0_0, 0_2, 0_4, 1_0, 1_2, 1_4]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:42:11.597014330Z 05723e37-5f21-438e-9be3-ca72eeb0c072=[activeTasks: ([0_1, 0_3, 0_5, 1_1, 1_3, 1_5]) standbyTasks: ([])]
+streams-2  | 2026-12-20T15:42:11.597017830Z 15:42:11.596 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client b12a7178-490f-410e-9b1d-b52479c74e49 per-consumer assignment:
+streams-2  | 2026-12-20T15:42:11.597045490Z 	prev owned active {}
+streams-2  | 2026-12-20T15:42:11.597049730Z 	prev owned standby {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.597054430Z 	assigned active {transfers-alos-b12a7178-490f-410e-9b1d-b52479c74e49-StreamThread-1-consumer-bdcade95-0c31-4a93-9aa1-0688f48025d1=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.597057870Z 	revoking active {}
+streams-2  | 2026-12-20T15:42:11.597060610Z 	assigned standby {}
+streams-2  | 2026-12-20T15:42:11.597063080Z 
+streams-2  | 2026-12-20T15:42:11.597065590Z 15:42:11.596 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Client 05723e37-5f21-438e-9be3-ca72eeb0c072 per-consumer assignment:
+streams-2  | 2026-12-20T15:42:11.597068280Z 	prev owned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:42:11.597071020Z 	prev owned standby {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[1_0, 0_4, 1_4, 0_2, 1_2, 0_0]}
+streams-2  | 2026-12-20T15:42:11.597073660Z 	assigned active {transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer-819a1fa4-b81c-4de5-a4e4-98b7ae30ef94=[0_5, 1_5, 0_3, 1_3, 0_1, 1_1]}
+streams-2  | 2026-12-20T15:42:11.597076270Z 	revoking active {}
+streams-2  | 2026-12-20T15:42:11.597078690Z 	assigned standby {}
+streams-2  | 2026-12-20T15:42:11.597081160Z 
+streams-2  | 2026-12-20T15:42:11.597083530Z 15:42:11.596 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] Finished stable assignment of tasks, no followup rebalances required.
+streams-2  | 2026-12-20T15:42:11.600175284Z 15:42:11.599 INFO StreamsPartitionAssignor - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1-consumer] No followup rebalance was requested, resetting the rebalance schedule.
+streams-2  | 2026-12-20T15:42:11.600311284Z 15:42:11.600 INFO TaskManager - stream-thread [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072-StreamThread-1] Handle new assignment with:
+streams-2  | 2026-12-20T15:42:11.600322354Z 	New active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:42:11.600327034Z 	New standby tasks: []
+streams-2  | 2026-12-20T15:42:11.600330514Z 	Existing active tasks: [0_5, 1_5, 0_3, 1_3, 0_1, 1_1]
+streams-2  | 2026-12-20T15:42:11.600333904Z 	Existing standby tasks: []
+streams-2  | 2026-12-20T15:42:11.600684554Z 15:42:11.600 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from RUNNING to REBALANCING
+streams-2  | 2026-12-20T15:42:11.600703734Z Состояние приложения: RUNNING -> REBALANCING
+streams-2  | 2026-12-20T15:42:11.629943936Z 15:42:11.629 INFO KafkaStreams - stream-client [transfers-alos-05723e37-5f21-438e-9be3-ca72eeb0c072] State transition from REBALANCING to RUNNING
+streams-2  | 2026-12-20T15:42:11.629978746Z Состояние приложения: REBALANCING -> RUNNING

@@ -1,0 +1,21 @@
+Topologies:
+   Sub-topology: 0
+    Source: transfers (topics: [transfers])
+      --> deduplicate
+    Processor: deduplicate (stores: [seen])
+      --> write-duplicates, write-ledger
+      <-- transfers
+    Sink: write-duplicates (topic: eos.duplicates)
+      <-- deduplicate
+    Sink: write-ledger (topic: eos.ledger)
+      <-- deduplicate
+
+  Sub-topology: 1
+    Source: postings (topics: [eos.ledger])
+      --> sum
+    Processor: sum (stores: [account-balances])
+      --> write-balances
+      <-- postings
+    Sink: write-balances (topic: eos.balances)
+      <-- sum
+

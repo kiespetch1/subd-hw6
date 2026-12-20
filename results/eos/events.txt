@@ -1,0 +1,7 @@
+2026-12-20T15:34:18Z docker compose run --rm -T tools generate.sh
+2026-12-20T15:35:05Z docker kill hw-transfers-streams-1
+2026-12-20T15:35:25Z docker start hw-transfers-streams-1
+2026-12-20T15:36:11Z docker kill hw-transfers-streams-1
+2026-12-20T15:36:31Z docker start hw-transfers-streams-1
+2026-12-20T15:37:34Z Поставщик завершил работу
+2026-12-20T15:37:44Z Отставание равно 0 во всех 12 партициях
